@@ -24,6 +24,11 @@ impl Model {}
 
 // implement your write-oriented logic here
 impl ActiveModel {
+    /// Creates a new incomplete task.
+    ///
+    /// # Errors
+    ///
+    /// Returns a database error if the task cannot be inserted.
     pub async fn create(
         db: &DatabaseConnection,
         title: String,

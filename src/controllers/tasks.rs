@@ -1,5 +1,5 @@
-use loco_rs::prelude::*;
 use crate::models::tasks::Entity;
+use loco_rs::prelude::*;
 
 #[debug_handler]
 async fn index(State(ctx): State<AppContext>) -> Result<Response> {
@@ -9,7 +9,5 @@ async fn index(State(ctx): State<AppContext>) -> Result<Response> {
 }
 
 pub fn routes() -> Routes {
-    Routes::new()
-        .prefix("tasks")
-        .add("/", get(index))
+    Routes::new().prefix("tasks").add("/", get(index))
 }
