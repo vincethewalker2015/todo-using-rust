@@ -1,6 +1,7 @@
 pub use super::_entities::tasks::{ActiveModel, Entity, Model};
 use sea_orm::entity::prelude::*;
 pub type Tasks = Entity;
+use sea_orm::Set;
 
 #[async_trait::async_trait]
 impl ActiveModelBehavior for ActiveModel {
@@ -22,7 +23,22 @@ impl ActiveModelBehavior for ActiveModel {
 impl Model {}
 
 // implement your write-oriented logic here
-impl ActiveModel {}
+impl ActiveModel {
+    pub async fn create(
+        db: &DatabaseConnection,
+        title: String,
+        description: Option<String>,
+    ) -> Result<Model, DbErr> {
+        let task = Self {
+            title: Set(title),
+            description: Set(description),
+            completed: Set(false),
+            ..Default::default()
+        };
+
+        task.insert(db).await
+    }
+}
 
 // implement your custom finders, selectors oriented logic here
 impl Entity {}

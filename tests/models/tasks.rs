@@ -1,7 +1,7 @@
 use loco_rs::testing::prelude::*;
 use sea_orm::EntityTrait;
 use serial_test::serial;
-use todo::{app::App, models::_entities::tasks};
+use todo::{app::App, models::tasks};
 
 macro_rules! configure_insta {
     ($($expr:expr),*) => {
@@ -34,4 +34,21 @@ async fn can_query_tasks() {
         .all(&boot.app_context.db)
         .await
         .expect("`tasks` should be queryable — entity and migration must agree");
+}
+
+#[tokio::test]
+#[serial]
+async fn can_create_task() {
+    let boot = boot_test::<App>().await.unwrap();
+
+    let task = tasks::ActiveModel::create(
+        &boot.app_context.db,
+        "Learn Rust".to_string(),
+        Some("Build a Loco application".to_string()),
+    )
+    .await
+    .unwrap();
+
+    assert_eq!(task.title, "Learn Rust");
+    assert_eq!(task.completed, false);
 }
