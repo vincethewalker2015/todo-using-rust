@@ -52,3 +52,13 @@ async fn can_create_task() {
     assert_eq!(task.title, "Learn Rust");
     assert_eq!(task.completed, false);
 }
+
+#[tokio::test]
+#[serial]
+async fn cannot_create_task_with_empty_title() {
+    let boot = boot_test::<App>().await.unwrap();
+
+    let result = tasks::ActiveModel::create(&boot.app_context.db, "".to_string(), None).await;
+
+    assert!(result.is_err());
+}
