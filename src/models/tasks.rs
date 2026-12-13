@@ -1,7 +1,8 @@
 pub use super::_entities::tasks::{ActiveModel, Entity, Model};
 use sea_orm::entity::prelude::*;
-pub type Tasks = Entity;
 use sea_orm::Set;
+
+pub type Tasks = Entity;
 
 #[async_trait::async_trait]
 impl ActiveModelBehavior for ActiveModel {
@@ -28,12 +29,17 @@ impl ActiveModel {
     ///
     /// # Errors
     ///
-    /// Returns a database error if the task cannot be inserted.
+    /// Returns an error if the title is empty
+    /// or the task cannot be inserted.
     pub async fn create(
         db: &DatabaseConnection,
         title: String,
         description: Option<String>,
     ) -> Result<Model, DbErr> {
+        if title.trim().is_empty() {
+            return Err(DbErr::Custom("Title cannot be empty".to_string()));
+        }
+
         let task = Self {
             title: Set(title),
             description: Set(description),
